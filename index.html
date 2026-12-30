@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Application</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quiz-box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .option {
+            display: block;
+            margin: 12px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-box">
+
+        <h1>Online Quiz</h1>
+
+        <h3 id="question">Welcome to the Quiz!</h3>
+
+        <div id="options"></div>
+
+        <button onclick="startQuiz()">Start Quiz</button>
+
+        <button onclick="nextQuestion()">Next</button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+    <script>
+
+        const quiz = [
+            {
+                question: "1. Which language is used for web design?",
+                options: ["HTML", "Python", "Java", "C"],
+                answer: "HTML"
+            },
+
+            {
+                question: "2. Which is used for styling webpages?",
+                options: ["HTML", "CSS", "Java", "SQL"],
+                answer: "CSS"
+            },
+
+            {
+                question: "3. Which language adds functionality to webpages?",
+                options: ["C", "Python", "JavaScript", "HTML"],
+                answer: "JavaScript"
+            },
+
+            {
+                question: "4. What does CPU stand for?",
+                options: [
+                    "Central Processing Unit",
+                    "Computer Personal Unit",
+                    "Central Program Utility",
+                    "Control Processing Unit"
+                ],
+                answer: "Central Processing Unit"
+            },
+
+            {
+                question: "5. Which company developed Windows?",
+                options: ["Google", "Apple", "Microsoft", "Amazon"],
+                answer: "Microsoft"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById("result").innerHTML = "";
+            showQuestion();
+        }
+
+        function showQuestion() {
+
+            if (currentQuestion >= quiz.length) {
+                document.getElementById("question").innerHTML =
+                    "Quiz Completed!";
+
+                document.getElementById("options").innerHTML = "";
+
+                document.getElementById("result").innerHTML =
+                    "Your Score: " + score + " / " + quiz.length;
+
+                return;
+            }
+
+            let q = quiz[currentQuestion];
+
+            document.getElementById("question").innerHTML =
+                q.question;
+
+            let output = "";
+
+            q.options.forEach(option => {
+                output += `
+                    <label class="option">
+                    <input type="radio" name="answer"
+                    value="${option}">
+                    ${option}
+                    </label>
+                `;
+            });
+
+            document.getElementById("options").innerHTML = output;
+        }
+
+        function nextQuestion() {
+
+            let selected = document.querySelector(
+                'input[name="answer"]:checked'
+            );
+
+            if (!selected) {
+                alert("Please select an answer!");
+                return;
+            }
+
+            if (selected.value === quiz[currentQuestion].answer) {
+                score++;
+            }
+
+            currentQuestion++;
+            showQuestion();
+        }
+
+    </script>
+
+</body>
+</html>
